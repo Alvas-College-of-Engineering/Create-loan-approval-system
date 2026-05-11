@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval System - Web</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🏦 Loan Approval System</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active" data-tab="dashboard">Dashboard</a></li>
+                <li><a href="#customers" class="nav-link" data-tab="customers">Customers</a></li>
+                <li><a href="#loans" class="nav-link" data-tab="loans">Apply for Loan</a></li>
+                <li><a href="#approvals" class="nav-link" data-tab="approvals">Approval History</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2>Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3>Total Customers</h3>
+                        <p class="stat-value" id="totalCustomers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Loans</h3>
+                        <p class="stat-value" id="totalLoans">0</p>
+                    </div>
+                    <div class="stat-card approved">
+                        <h3>Approved Loans</h3>
+                        <p class="stat-value" id="approvedLoans">0</p>
+                    </div>
+                    <div class="stat-card rejected">
+                        <h3>Rejected Loans</h3>
+                        <p class="stat-value" id="rejectedLoans">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Avg Approval Score</h3>
+                        <p class="stat-value" id="avgScore">0.0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Avg Interest Rate</h3>
+                        <p class="stat-value" id="avgRate">0.0%</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="refreshDashboard()">Refresh</button>
+            </div>
+
+            <!-- Customers Tab -->
+            <div id="customers" class="tab-content">
+                <h2>Customer Management</h2>
+                
+                <div class="form-section">
+                    <h3>Add/Edit Customer</h3>
+                    <form id="customerForm" class="form-grid">
+                        <div class="form-group">
+                            <label>First Name:</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name:</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" id="email">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone:</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        <div class="form-group">
+                            <label>Annual Income:</label>
+                            <input type="number" id="annualIncome" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Credit Score:</label>
+                            <input type="number" id="creditScore" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Existing Liabilities:</label>
+                            <input type="number" id="existingLiabilities" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Employment Status:</label>
+                            <select id="employmentStatus" required>
+                                <option value="">Select...</option>
+                                <option value="Employed">Employed</option>
+                                <option value="Self-Employed">Self-Employed</option>
+                                <option value="Retired">Retired</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Years of Employment:</label>
+                            <input type="number" id="yearsOfEmployment" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" onclick="addCustomer()">Add Customer</button>
+                            <button type="button" class="btn btn-secondary" onclick="clearCustomerForm()">Clear</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-section">
+                    <h3>Customer List</h3>
+                    <table id="customerTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Income</th>
+                                <th>Credit Score</th>
+                                <th>Liabilities</th>
+                                <th>Employment</th>
+                                <th>Years</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Loans Tab -->
+            <div id="loans" class="tab-content">
+                <h2>Apply for Loan</h2>
+                
+                <div class="form-section">
+                    <h3>Loan Application Form</h3>
+                    <form id="loanForm" class="form-grid">
+                        <div class="form-group">
+                            <label>Select Customer:</label>
+                            <select id="customerSelect" required>
+                                <option value="">-- Select Customer --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Loan Type:</label>
+                            <select id="loanType" required>
+                                <option value="Personal Loan">Personal Loan</option>
+                                <option value="Home Loan">Home Loan</option>
+                                <option value="Auto Loan">Auto Loan</option>
+                                <option value="Education Loan">Education Loan</option>
+                                <option value="Business Loan">Business Loan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Loan Amount ($):</label>
+                            <input type="number" id="loanAmount" required min="1000">
+                        </div>
+                        <div class="form-group">
+                            <label>Loan Term (Months):</label>
+                            <input type="number" id="loanTerm" required min="12" max="360">
+                        </div>
+                        <div class="form-group">
+                            <label>Purpose:</label>
+                            <select id="loanPurpose" required>
+                                <option value="Home Purchase">Home Purchase</option>
+                                <option value="Debt Consolidation">Debt Consolidation</option>
+                                <option value="Home Improvement">Home Improvement</option>
+                                <option value="Car Purchase">Car Purchase</option>
+                                <option value="Education">Education</option>
+                                <option value="Business Expansion">Business Expansion</option>
+                                <option value="Personal Use">Personal Use</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" onclick="submitLoan()">Submit Application</button>
+                            <button type="button" class="btn btn-secondary" onclick="clearLoanForm()">Clear</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="result-section" id="resultSection" style="display:none;">
+                    <h3>Approval Result</h3>
+                    <div id="approvalResult" class="approval-result"></div>
+                </div>
+            </div>
+
+            <!-- Approvals Tab -->
+            <div id="approvals" class="tab-content">
+                <h2>Approval History</h2>
+                
+                <div class="filter-section">
+                    <label>Filter by Status:</label>
+                    <select id="statusFilter" onchange="filterApprovals()">
+                        <option value="">All</option>
+                        <option value="APPROVED">Approved</option>
+                        <option value="REJECTED">Rejected</option>
+                        <option value="CONDITIONAL">Conditional</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportToCSV()">Export to CSV</button>
+                </div>
+
+                <div class="table-section">
+                    <h3>Approval Records</h3>
+                    <table id="approvalsTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Loan ID</th>
+                                <th>Customer ID</th>
+                                <th>Loan Amount</th>
+                                <th>Status</th>
+                                <th>Approval Amount</th>
+                                <th>Interest Rate</th>
+                                <th>Score</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="approvalsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="details-section" id="detailsSection" style="display:none;">
+                    <h3>Approval Details</h3>
+                    <div id="approvalDetails" class="approval-details"></div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

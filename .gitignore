@@ -1,0 +1,28 @@
+# Java build output
+bin/
+target/
+web/target/
+*.class
+
+# Local tools and dependency caches
+.tools/
+.mvn/
+
+# Runtime databases and logs
+data/*.db
+data/*.db-*
+*.log
+web/target/*.log
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Maven wrapper generated files, if added later
+.mvn/wrapper/maven-wrapper.jar
